@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teryssa Sunmorrow Alcove — garden wisdom & craft</title>
+  <!-- Font & premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martel:wght@200;400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbf7f0;
+      color: #1f2a1e;
+      font-family: 'Martel', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      height: auto;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* ----- brand & color palette ----- */
+    :root {
+      --sand: #ede4d5;
+      --moss: #3e5c3a;
+      --deepmoss: #253a22;
+      --gold: #b78c5a;
+      --goldlight: #dbbd94;
+      --cream: #f6efe6;
+      --charcoal: #1f2a1e;
+      --stone: #6d6e5f;
+      --border: #d6cdbc;
+      --shadow: rgba(40, 50, 30, 0.06);
+    }
+
+    /* ----- typography system ----- */
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .article-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .display-heading {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 3.2rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--deepmoss);
+    }
+    .section-head {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.8rem;
+      color: var(--deepmoss);
+    }
+    .body-text {
+      font-family: 'Martel', serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: #2f3a2c;
+    }
+    .small-meta {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--stone);
+    }
+
+    /* ----- navigation (unique editorial explorer) ----- */
+    .nav-explorer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0 0.8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--moss);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(10deg);
+      position: relative;
+    }
+    .logo-icon::after {
+      content: "☘";
+      position: absolute;
+      top: 4px;
+      left: 9px;
+      font-size: 26px;
+      color: var(--goldlight);
+      transform: rotate(-10deg);
+    }
+    .logo-text {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      color: var(--deepmoss);
+    }
+    .logo-text span {
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--deepmoss);
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--gold);
+      color: var(--moss);
+    }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem 0.2rem 1rem;
+      border: 1px solid var(--border);
+    }
+    .nav-search input {
+      border: none;
+      background: transparent;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+      width: 120px;
+      outline: none;
+    }
+    .nav-search button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--stone);
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--deepmoss);
+    }
+
+    /* ----- homepage architecture (knowledge alcove) ----- */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+      margin: 2rem 0 3rem;
+    }
+    .hero-card {
+      background: var(--cream);
+      padding: 2.5rem 2.5rem 2rem;
+      border-radius: 20px 20px 20px 4px;
+      border: 1px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(59, 77, 50, 0.06);
+      position: relative;
+    }
+    .hero-card .hero-img {
+      border-radius: 12px 12px 12px 4px;
+      margin-bottom: 1.2rem;
+      background: #d4cfbf;
+      height: 200px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500"><rect width="800" height="500" fill="%23d8d0be"/><circle cx="200" cy="300" r="70" fill="%233e5c3a" opacity="0.4"/><circle cx="400" cy="250" r="100" fill="%23b78c5a" opacity="0.2"/><path d="M100 400 L700 400 L650 480 L150 480 Z" fill="%233e5c3a" opacity="0.15"/><path d="M350 120 L420 80 L490 120 L450 180 L390 180 Z" fill="%23b78c5a" opacity="0.2"/><circle cx="600" cy="150" r="40" fill="%236d6e5f" opacity="0.15"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--moss);
+      color: var(--cream);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title {
+      font-size: 2.4rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+    .hero-excerpt {
+      font-size: 1rem;
+      color: var(--stone);
+      max-width: 90%;
+    }
+    .hero-meta {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .hero-meta span {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      color: var(--stone);
+    }
+
+    /* sidebar — knowledge index */
+    .knowledge-index {
+      background: var(--cream);
+      padding: 1.8rem 1.8rem 2rem;
+      border-radius: 20px 4px 20px 4px;
+      border: 1px solid var(--border);
+    }
+    .knowledge-index h3 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+    .index-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+    }
+    .index-item .num {
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 24px;
+    }
+    .index-item a {
+      color: var(--deepmoss);
+      transition: 0.15s;
+    }
+    .index-item a:hover {
+      color: var(--moss);
+      padding-left: 4px;
+    }
+
+    /* featured cards — editorial variations */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 2.5rem 0 2rem;
+    }
+    .card-editorial {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px 16px 16px 2px;
+      padding: 1.2rem 1.2rem 1.6rem;
+      transition: 0.2s;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+    .card-editorial:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 12px 0 rgba(40, 50, 30, 0.04);
+    }
+    .card-img {
+      height: 150px;
+      background: #d0cabc;
+      border-radius: 12px 12px 4px 4px;
+      margin-bottom: 0.8rem;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23d6cdbc"/><circle cx="120" cy="160" r="50" fill="%233e5c3a" opacity="0.2"/><circle cx="280" cy="140" r="70" fill="%23b78c5a" opacity="0.15"/><path d="M50 240 L350 240 L320 280 L80 280 Z" fill="%233e5c3a" opacity="0.1"/></svg>');
+      background-size: cover;
+    }
+    .card-category {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 0.3rem 0 0.4rem;
+      line-height: 1.3;
+    }
+    .card-excerpt {
+      font-size: 0.9rem;
+      color: var(--stone);
+      font-family: 'Martel', serif;
+    }
+
+    /* long-form article preview */
+    .article-spotlight {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 30px 30px 30px 4px;
+      padding: 2rem 2.5rem;
+      margin: 2.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    .spotlight-content {
+      flex: 2;
+      min-width: 240px;
+    }
+    .spotlight-img {
+      flex: 1;
+      min-width: 180px;
+      height: 160px;
+      background: #cfc7b6;
+      border-radius: 20px 4px 20px 4px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23cdc2ae"/><circle cx="150" cy="150" r="80" fill="%233e5c3a" opacity="0.2"/><circle cx="300" cy="100" r="40" fill="%23b78c5a" opacity="0.2"/></svg>');
+      background-size: cover;
+    }
+
+    /* table & content blocks */
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .guide-table th {
+      background: var(--moss);
+      color: white;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      font-weight: 400;
+      font-family: 'Quicksand', sans-serif;
+    }
+    .guide-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+    }
+    .guide-table tr:nth-child(even) {
+      background: var(--cream);
+    }
+
+    /* footer – unique handcrafted */
+    .footer-premium {
+      margin-top: 4rem;
+      background: var(--deepmoss);
+      color: #d6cdbc;
+      border-radius: 40px 40px 0 0;
+      padding: 3rem 2rem 1.8rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand .logo-text {
+      color: var(--goldlight);
+      font-size: 1.6rem;
+    }
+    .footer-brand p {
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+      opacity: 0.8;
+      font-family: 'Martel', serif;
+    }
+    .footer-col h4 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--goldlight);
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.9rem;
+      padding: 0.2rem 0;
+      opacity: 0.8;
+      font-family: 'Quicksand', sans-serif;
+      transition: 0.2s;
+    }
+    .footer-col a:hover {
+      opacity: 1;
+      color: white;
+      padding-left: 4px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      flex-wrap: wrap;
+    }
+
+    /* page simulations (about, contact etc) */
+    .page-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 24px 4px;
+      padding: 2.5rem;
+      margin: 2rem 0;
+    }
+    .page-card h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .nav-explorer { flex-wrap: wrap; }
+      .display-heading { font-size: 2.2rem; }
+    }
+    @media (max-width: 600px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .article-spotlight { flex-direction: column; }
+      .hero-card { padding: 1.5rem; }
+    }
+    /* utility */
+    .mt-2 { margin-top: 2rem; }
+    .mb-1 { margin-bottom: 1rem; }
+    .gold-accent { color: var(--gold); }
+    .inline-tag {
+      background: var(--goldlight);
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--deepmoss);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <header class="nav-explorer">
+    <div class="logo-block">
+      <div class="logo-icon"></div>
+      <div class="logo-text">Teryssa <span>Sunmorrow Alcove</span></div>
+      <span style="font-family: 'Quicksand', sans-serif; font-size: 0.65rem; background: var(--goldlight); padding: 0.1rem 0.8rem; border-radius: 30px; letter-spacing: 0.05rem; color: var(--deepmoss);">alcove</span>
+    </div>
+    <div class="nav-links">
+     <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li> 
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+    </div>
+    <div class="nav-search">
+      <input placeholder="search wisdom…" aria-label="Search">
+      <button aria-label="search">⌕</button>
+    </div>
+    <button class="mobile-menu" aria-label="menu">☰</button>
+  </header>
+
+  <!-- homepage: knowledge alcove architecture -->
+  <div class="home-grid">
+    <!-- hero card : primary image + longform teaser -->
+    <div class="hero-card">
+      <div class="hero-img" role="img" aria-label="A lush garden alcove with sunlit foliage"></div>
+      <span class="hero-tag">✧ deep dives</span>
+      <h1 class="hero-title display-heading">The art of the winter garden</h1>
+      <p class="hero-excerpt">Bare branches, frost-dusted beds, and the quiet architecture of dormancy — a guide to finding beauty in the cold season.</p>
+      <div class="hero-meta">
+        <span>📅 19 Aug 2026</span>
+        <span>⏱ 12 min read</span>
+        <span>✍️ Elara Moss</span>
+      </div>
+    </div>
+
+    <!-- knowledge index (sidebar) unique component -->
+    <aside class="knowledge-index">
+      <h3>🌿 alcove index</h3>
+      <div class="index-item"><span class="num">01</span> <a href="#">Perennial wisdom</a></div>
+      <div class="index-item"><span class="num">02</span> <a href="#">Soil &amp; soul</a></div>
+      <div class="index-item"><span class="num">03</span> <a href="#">Seed stories</a></div>
+      <div class="index-item"><span class="num">04</span> <a href="#">Pest &amp; partnership</a></div>
+      <div class="index-item"><span class="num">05</span> <a href="#">Harvest chronicles</a></div>
+      <div class="index-item" style="border-bottom: none; margin-top: 0.4rem; font-size:0.8rem;"><span class="num">↗</span> <a href="#">browse all topics</a></div>
+    </aside>
+  </div>
+
+  <!-- featured cards (varied card designs) -->
+  <h2 class="section-head">✧ recently from the alcove</h2>
+  <div class="featured-grid">
+    <article class="card-editorial">
+      <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23d0cabc%22/><circle cx=%22100%22 cy=%22180%22 r=%2260%22 fill=%22%233e5c3a%22 opacity=%220.2%22/><circle cx=%22300%22 cy=%22120%22 r=%2250%22 fill=%22%23b78c5a%22 opacity=%220.2%22/></svg>');"></div>
+      <span class="card-category">guide</span>
+      <h3 class="card-title">Building a no-dig bed</h3>
+      <p class="card-excerpt">Layer by layer, a sustainable approach to rich soil without turning a spade.</p>
+      <div style="margin-top: 0.6rem; display: flex; gap: 0.6rem;"><span class="inline-tag">soil</span><span class="inline-tag">beginner</span></div>
+    </article>
+    <article class="card-editorial" style="border-radius: 4px 16px 16px 16px;">
+      <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23c6bca8%22/><path d=%22M100 200 Q200 100 300 200 Q250 250 150 250 Z%22 fill=%22%233e5c3a%22 opacity=%220.2%22/><circle cx=%22200%22 cy=%22150%22 r=%2240%22 fill=%22%23b78c5a%22 opacity=%220.2%22/></svg>');"></div>
+      <span class="card-category">myth vs fact</span>
+      <h3 class="card-title">Composting: browns &amp; greens</h3>
+      <p class="card-excerpt">Separating fact from folklore — the real science behind a balanced pile.</p>
+      <div style="margin-top: 0.6rem;"><span class="inline-tag">compost</span></div>
+    </article>
+    <article class="card-editorial" style="border-radius: 16px 4px 16px 4px;">
+      <div class="card-img" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect width=%22400%22 height=%22300%22 fill=%22%23d9cfbd%22/><circle cx=%22180%22 cy=%22160%22 r=%2280%22 fill=%22%233e5c3a%22 opacity=%220.15%22/><path d=%22M50 280 L350 280 L330 220 L70 220 Z%22 fill=%22%23b78c5a%22 opacity=%220.15%22/></svg>');"></div>
+      <span class="card-category">seasonal</span>
+      <h3 class="card-title">Autumn planting calendar</h3>
+      <p class="card-excerpt">What to sow in late summer for a flourishing autumn and early spring.</p>
+      <div style="margin-top: 0.6rem;"><span class="inline-tag">planning</span></div>
+    </article>
+  </div>
+
+  <!-- long-form spotlight article (with infographic-like visual) -->
+  <div class="article-spotlight">
+    <div class="spotlight-content">
+      <span class="card-category" style="font-size:0.75rem;">✧ complete guide</span>
+      <h2 style="font-family: 'Quicksand', sans-serif; font-weight: 500; font-size: 1.8rem; line-height:1.2;">The perennial philosophy</h2>
+      <p style="margin: 0.4rem 0 0.8rem; font-size:0.95rem; color: var(--stone);">A deep exploration of plants that return, year after year, and the wisdom they teach us about resilience.</p>
+      <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+        <span class="inline-tag">🌱 1800 words</span>
+        <span class="inline-tag">✍️ Rowan Thorne</span>
+      </div>
+      <div style="margin-top: 1rem;">
+        <a href="#" style="background: var(--moss); color: white; padding: 0.4rem 1.8rem; border-radius: 40px; font-family: 'Quicksand', sans-serif; font-size:0.9rem; display: inline-block;">read full</a>
+      </div>
+    </div>
+    <div class="spotlight-img" role="img" aria-label="Infographic: perennial root systems"></div>
+  </div>
+
+  <!-- sample table (comparison) within content -->
+  <div style="background: white; border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; margin: 2rem 0;">
+    <h3 style="font-family: 'Quicksand', sans-serif; font-weight: 400; margin-bottom: 0.5rem;">🌻 quick comparison: cover crops</h3>
+    <table class="guide-table">
+      <tr><th>Crop</th><th>Nitrogen fix</th><th>Winter hardy</th><th>best use</th></tr>
+      <tr><td>Crimson clover</td><td>✔ high</td><td>moderate</td><td>spring green manure</td></tr>
+      <tr><td>Winter rye</td><td>✘ low</td><td>✔ excellent</td><td>erosion control</td></tr>
+      <tr><td>Hairy vetch</td><td>✔ very high</td><td>✔ good</td><td>nitrogen accumulation</td></tr>
+    </table>
+  </div>
+
+  <!-- ===== REQUIRED PAGES (simulated) ===== -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.2rem; margin: 3rem 0 1rem;">
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">📖 About</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">✉ Contact</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">⚖ Privacy</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">📜 Terms</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">🍪 Cookie policy</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">📋 Editorial policy</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">👥 Authors</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">🗺 Sitemap</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">📚 Resources</a></div>
+    <div><a href="#" style="background: var(--cream); display: block; padding: 0.8rem; border-radius: 30px; border:1px solid var(--border); text-align:center; font-family:'Quicksand',sans-serif;">❓ FAQ</a></div>
+  </div>
+
+  <!-- footer premium -->
+  <footer class="footer-premium">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text" style="color: var(--goldlight);">Teryssa <span style="color: var(--gold);">Sunmorrow</span></div>
+        <p style="max-width: 240px;">A quiet alcove for garden wisdom, craft, and the slow art of tending.</p>
+        <p style="font-size:0.8rem; opacity:0.5; margin-top:0.5rem;">© 2026 · alcove editions</p>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><a href="#">Field notes</a><a href="#">Almanac</a><a href="#">Craft</a><a href="#">Archive</a></div>
+      <div class="footer-col"><h4>Information</h4><a href="#">About</a><a href="#">Contact</a><a href="#">Authors</a><a href="#">Editorial</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Disclaimer</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>handcrafted with soil &amp; code</span>
+      <span>🌱 </span>
+    </div>
+  </footer>
+
+</div>
+<!-- end container -->
+</body>
+</html>

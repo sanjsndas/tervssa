@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories · Teryssa Sunmorrow Alcove</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martel:wght@200;400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbf7f0;
+      color: #1f2a1e;
+      font-family: 'Martel', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      height: auto;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* ----- color palette ----- */
+    :root {
+      --sand: #ede4d5;
+      --moss: #3e5c3a;
+      --deepmoss: #253a22;
+      --gold: #b78c5a;
+      --goldlight: #dbbd94;
+      --cream: #f6efe6;
+      --charcoal: #1f2a1e;
+      --stone: #6d6e5f;
+      --border: #d6cdbc;
+      --shadow: rgba(40, 50, 30, 0.06);
+    }
+
+    /* ----- typography ----- */
+    h1, h2, h3, h4, .logo, .nav-link, .card-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .display-heading {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 3.2rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--deepmoss);
+    }
+    .section-head {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.8rem;
+      color: var(--deepmoss);
+    }
+    .body-text {
+      font-family: 'Martel', serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: #2f3a2c;
+    }
+    .small-meta {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--stone);
+    }
+
+    /* ----- navigation (same as homepage) ----- */
+    .nav-explorer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0 0.8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--moss);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(10deg);
+      position: relative;
+    }
+    .logo-icon::after {
+      content: "☘";
+      position: absolute;
+      top: 4px;
+      left: 9px;
+      font-size: 26px;
+      color: var(--goldlight);
+      transform: rotate(-10deg);
+    }
+    .logo-text {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      color: var(--deepmoss);
+    }
+    .logo-text span {
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--deepmoss);
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--gold);
+      color: var(--moss);
+    }
+    .nav-links a.active {
+      border-bottom-color: var(--gold);
+    }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem 0.2rem 1rem;
+      border: 1px solid var(--border);
+    }
+    .nav-search input {
+      border: none;
+      background: transparent;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+      width: 120px;
+      outline: none;
+    }
+    .nav-search button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--stone);
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--deepmoss);
+    }
+
+    /* ----- categories grid (new) ----- */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+    .category-card {
+      background: white;
+      border-radius: 30px 30px 30px 8px;
+      padding: 1.8rem 1.2rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 4px 6px 0 var(--shadow);
+      transition: 0.25s;
+      text-align: center;
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 12px 0 rgba(40, 50, 30, 0.05);
+      border-color: var(--goldlight);
+    }
+    .category-icon {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+    .category-card h3 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: var(--deepmoss);
+      margin: 0.4rem 0 0.2rem;
+    }
+    .category-card .count {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      background: var(--cream);
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      color: var(--stone);
+      border: 1px solid var(--border);
+    }
+    .category-card p {
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      color: var(--stone);
+      font-family: 'Martel', serif;
+    }
+
+    /* featured category (with description) */
+    .featured-cat {
+      background: var(--cream);
+      border-left: 6px solid var(--gold);
+      border-radius: 20px 20px 20px 4px;
+      padding: 1.8rem 2.2rem;
+      margin: 2.2rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .featured-cat .feat-text {
+      flex: 2 1 200px;
+    }
+    .featured-cat .feat-text h3 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+      color: var(--deepmoss);
+    }
+    .featured-cat .feat-text p {
+      font-size: 0.95rem;
+      color: #3f4a3c;
+    }
+    .featured-cat .feat-tag {
+      background: white;
+      border-radius: 40px;
+      padding: 0.2rem 1.4rem;
+      border: 1px solid var(--gold);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    /* footer */
+    .footer-premium {
+      margin-top: 4rem;
+      background: var(--deepmoss);
+      color: #d6cdbc;
+      border-radius: 40px 40px 0 0;
+      padding: 3rem 2rem 1.8rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand .logo-text {
+      color: var(--goldlight);
+      font-size: 1.6rem;
+    }
+    .footer-brand p {
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+      opacity: 0.8;
+      font-family: 'Martel', serif;
+    }
+    .footer-col h4 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--goldlight);
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.9rem;
+      padding: 0.2rem 0;
+      opacity: 0.8;
+      font-family: 'Quicksand', sans-serif;
+      transition: 0.2s;
+    }
+    .footer-col a:hover {
+      opacity: 1;
+      color: white;
+      padding-left: 4px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      flex-wrap: wrap;
+    }
+
+    /* quick links row (same as terms) */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 3rem 0 1.5rem;
+    }
+    .quick-links a {
+      background: var(--cream);
+      display: block;
+      padding: 0.6rem;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .quick-links a:hover {
+      border-color: var(--gold);
+      background: white;
+    }
+    .quick-links a.active-link {
+      border-color: var(--gold);
+      background: #fff8f0;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .categories-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .display-heading { font-size: 2.2rem; }
+      .featured-cat { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+    }
+    .gold-accent { color: var(--gold); }
+    .mt-2 { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <header class="nav-explorer">
+    <div class="logo-block">
+      <div class="logo-icon"></div>
+      <div class="logo-text">Teryssa <span>Sunmorrow Alcove</span></div>
+      <span style="font-family: 'Quicksand', sans-serif; font-size: 0.65rem; background: var(--goldlight); padding: 0.1rem 0.8rem; border-radius: 30px; letter-spacing: 0.05rem; color: var(--deepmoss);">categories</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="categories.html" class="active">Categories</a>
+    </div>
+    <div class="nav-search">
+      <input placeholder="search wisdom…" aria-label="Search" />
+      <button aria-label="search">⌕</button>
+    </div>
+    <button class="mobile-menu" aria-label="menu">☰</button>
+  </header>
+
+  <!-- page header -->
+  <div style="margin: 1rem 0 1.5rem;">
+    <span class="small-meta" style="background: var(--cream); padding: 0.2rem 1.2rem; border-radius: 30px; border:1px solid var(--border);">🌿 garden paths</span>
+    <h1 class="display-heading" style="margin-top: 0.2rem;">Categories</h1>
+    <p style="font-family: 'Quicksand', sans-serif; font-size: 1rem; color: var(--stone); max-width: 700px;">Wander through our alcoves — each category holds stories, practices, and quiet discoveries.</p>
+  </div>
+
+  <!-- featured category -->
+  <div class="featured-cat">
+    <div class="feat-text">
+      <h3>🌸 Seasonal Almanac</h3>
+      <p>Moon phases, planting calendars, and the rhythm of the growing year. Our most beloved collection.</p>
+    </div>
+    <span class="feat-tag">✦ 42 articles</span>
+  </div>
+
+  <!-- category grid -->
+  <div class="categories-grid">
+    <div class="category-card">
+      <div class="category-icon">🌱</div>
+      <h3>Seed Stories</h3>
+      <span class="count">18 articles</span>
+      <p>From heirloom to harvest</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🌿</div>
+      <h3>Herbcraft</h3>
+      <span class="count">24 articles</span>
+      <p>Medicinal & culinary</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🌻</div>
+      <h3>Pollinator Sanctuaries</h3>
+      <span class="count">11 articles</span>
+      <p>Bees, butterflies, and blooms</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🍂</div>
+      <h3>Garden Alchemy</h3>
+      <span class="count">9 articles</span>
+      <p>Compost, teas, & ferments</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🌳</div>
+      <h3>Orchard & Grove</h3>
+      <span class="count">14 articles</span>
+      <p>Fruit, nuts, and shelter</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🪴</div>
+      <h3>Window Sill</h3>
+      <span class="count">21 articles</span>
+      <p>Indoor & container growing</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🧺</div>
+      <h3>Harvest & Pantry</h3>
+      <span class="count">16 articles</span>
+      <p>Preserving, storing, cooking</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">📓</div>
+      <h3>Alcove Notes</h3>
+      <span class="count">8 articles</span>
+      <p>Essays & reflections</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🌾</div>
+      <h3>Soil & Soul</h3>
+      <span class="count">12 articles</span>
+      <p>Regenerative practices</p>
+    </div>
+    <div class="category-card">
+      <div class="category-icon">🌼</div>
+      <h3>Wildcrafting</h3>
+      <span class="count">7 articles</span>
+      <p>Foraging & meadow walks</p>
+    </div>
+  </div>
+
+  <!-- additional category feature (small note) -->
+  <div style="background: white; border-radius: 40px; padding: 1.2rem 2rem; border: 1px solid var(--border); margin: 1rem 0 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+    <span style="font-family: 'Quicksand', sans-serif; font-weight: 300; color: var(--stone);">✨ <strong style="color: var(--deepmoss);">New category:</strong> Moonlit Gardening — coming soon</span>
+    <span style="font-family: 'Quicksand', sans-serif; background: var(--goldlight); padding: 0.1rem 1.4rem; border-radius: 40px; font-size: 0.75rem; color: var(--deepmoss);">🌙 2026</span>
+  </div>
+
+  <!-- quick links (consistent with terms) -->
+  <div class="quick-links">
+    <a href="about.html">📖 About</a>
+    <a href="contact.html">✉ Contact</a>
+    <a href="privacy.html">⚖ Privacy</a>
+    <a href="terms.html">📜 Terms</a>
+    <a href="cookies.html">🍪 Cookies</a>
+    <a href="#" class="active-link">📋 Categories</a>
+    <a href="#">👥 Authors</a>
+    <a href="#">🗺 Sitemap</a>
+  </div>
+
+  <!-- footer premium -->
+  <footer class="footer-premium">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text" style="color: var(--goldlight);">Teryssa <span style="color: var(--gold);">Sunmorrow</span></div>
+        <p style="max-width: 240px;">A quiet alcove for garden wisdom, craft, and the slow art of tending.</p>
+        <p style="font-size:0.8rem; opacity:0.5; margin-top:0.5rem;">© 2026 · alcove editions</p>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><a href="#">Field notes</a><a href="#">Almanac</a><a href="#">Craft</a><a href="#">Archive</a></div>
+      <div class="footer-col"><h4>Information</h4><a href="#">About</a><a href="#">Contact</a><a href="#">Authors</a><a href="#">Editorial</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Disclaimer</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>handcrafted with soil &amp; code</span>
+      <span>🌱 </span>
+    </div>
+  </footer>
+
+</div>
+<!-- end container -->
+</body>
+</html>

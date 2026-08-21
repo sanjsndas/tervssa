@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teryssa Sunmorrow Alcove — contact & correspondence</title>
+  <!-- Font & premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martel:wght@200;400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as main) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbf7f0;
+      color: #1f2a1e;
+      font-family: 'Martel', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      height: auto;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* ----- color palette (matches alcove) ----- */
+    :root {
+      --sand: #ede4d5;
+      --moss: #3e5c3a;
+      --deepmoss: #253a22;
+      --gold: #b78c5a;
+      --goldlight: #dbbd94;
+      --cream: #f6efe6;
+      --charcoal: #1f2a1e;
+      --stone: #6d6e5f;
+      --border: #d6cdbc;
+      --shadow: rgba(40, 50, 30, 0.06);
+    }
+
+    /* ----- typography (mirror) ----- */
+    h1, h2, h3, h4, .logo, .nav-link, .card-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .display-heading {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 2.8rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--deepmoss);
+    }
+    .section-head {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.8rem;
+      color: var(--deepmoss);
+    }
+    .body-text {
+      font-family: 'Martel', serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: #2f3a2c;
+    }
+    .small-meta {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--stone);
+    }
+
+    /* ----- navigation (exactly as homepage) ----- */
+    .nav-explorer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0 0.8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--moss);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(10deg);
+      position: relative;
+    }
+    .logo-icon::after {
+      content: "☘";
+      position: absolute;
+      top: 4px;
+      left: 9px;
+      font-size: 26px;
+      color: var(--goldlight);
+      transform: rotate(-10deg);
+    }
+    .logo-text {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      color: var(--deepmoss);
+    }
+    .logo-text span {
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--deepmoss);
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--gold);
+      color: var(--moss);
+    }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem 0.2rem 1rem;
+      border: 1px solid var(--border);
+    }
+    .nav-search input {
+      border: none;
+      background: transparent;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+      width: 120px;
+      outline: none;
+    }
+    .nav-search button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--stone);
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--deepmoss);
+    }
+
+    /* ----- contact page specific layout ----- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 2.8rem;
+      margin: 2rem 0 3rem;
+    }
+    .contact-form-wrapper {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 30px 30px 30px 4px;
+      padding: 2.2rem 2.5rem;
+      box-shadow: 6px 6px 0 var(--shadow);
+    }
+    .contact-form-wrapper h2 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--deepmoss);
+    }
+    .contact-form-wrapper p {
+      font-size: 0.95rem;
+      color: var(--stone);
+      margin-bottom: 1.8rem;
+    }
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    .form-group label {
+      display: block;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--deepmoss);
+      margin-bottom: 0.2rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      font-family: 'Martel', serif;
+      font-size: 0.95rem;
+      background: var(--cream);
+      transition: 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(183, 140, 90, 0.15);
+      background: white;
+    }
+    .form-group textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 130px;
+    }
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .form-row .form-group {
+      flex: 1;
+      min-width: 160px;
+    }
+    .submit-btn {
+      background: var(--moss);
+      color: white;
+      border: none;
+      padding: 0.8rem 2.8rem;
+      border-radius: 60px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.4rem;
+      border: 1px solid transparent;
+    }
+    .submit-btn:hover {
+      background: var(--deepmoss);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(37, 58, 34, 0.12);
+    }
+
+    /* side info – correspondence details */
+    .contact-info-side {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px 4px 20px 4px;
+      padding: 2rem 1.8rem;
+      align-self: start;
+    }
+    .contact-info-side h3 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.6rem;
+      color: var(--deepmoss);
+    }
+    .info-block {
+      margin-bottom: 2rem;
+    }
+    .info-block h4 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+    .info-block p, .info-block a {
+      font-size: 0.95rem;
+      color: var(--deepmoss);
+      font-family: 'Martel', serif;
+    }
+    .info-block a {
+      border-bottom: 1px dotted var(--border);
+    }
+    .info-block a:hover {
+      border-bottom-color: var(--gold);
+    }
+    .hr-divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.6rem 0;
+    }
+
+    /* small extra cards for social / hours */
+    .social-mini {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+    }
+    .social-mini a {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 0.2rem 1rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      color: var(--deepmoss);
+      transition: 0.15s;
+    }
+    .social-mini a:hover {
+      background: var(--goldlight);
+      border-color: var(--gold);
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+    }
+
+    /* footer (same as index) */
+    .footer-premium {
+      margin-top: 4rem;
+      background: var(--deepmoss);
+      color: #d6cdbc;
+      border-radius: 40px 40px 0 0;
+      padding: 3rem 2rem 1.8rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand .logo-text {
+      color: var(--goldlight);
+      font-size: 1.6rem;
+    }
+    .footer-brand p {
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+      opacity: 0.8;
+      font-family: 'Martel', serif;
+    }
+    .footer-col h4 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--goldlight);
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.9rem;
+      padding: 0.2rem 0;
+      opacity: 0.8;
+      font-family: 'Quicksand', sans-serif;
+      transition: 0.2s;
+    }
+    .footer-col a:hover {
+      opacity: 1;
+      color: white;
+      padding-left: 4px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      flex-wrap: wrap;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .display-heading { font-size: 2.2rem; }
+    }
+    @media (max-width: 600px) {
+      .contact-form-wrapper { padding: 1.5rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { flex-direction: column; }
+    }
+    .inline-tag {
+      background: var(--goldlight);
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--deepmoss);
+    }
+    .mt-2 { margin-top: 2rem; }
+    .mb-1 { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (identical to homepage) -->
+  <header class="nav-explorer">
+    <div class="logo-block">
+      <div class="logo-icon"></div>
+      <div class="logo-text">Teryssa <span>Sunmorrow Alcove</span></div>
+      <span style="font-family: 'Quicksand', sans-serif; font-size: 0.65rem; background: var(--goldlight); padding: 0.1rem 0.8rem; border-radius: 30px; letter-spacing: 0.05rem; color: var(--deepmoss);">alcove</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" style="border-bottom-color: var(--gold);">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="categories.html">Categories</a>
+    </div>
+    <div class="nav-search">
+      <input placeholder="search wisdom…" aria-label="Search" />
+      <button aria-label="search">⌕</button>
+    </div>
+    <button class="mobile-menu" aria-label="menu">☰</button>
+  </header>
+
+  <!-- page heading -->
+  <div style="margin: 1rem 0 0.5rem;">
+    <span class="small-meta" style="display: inline-block; background: var(--cream); padding: 0.2rem 1.2rem; border-radius: 40px; border: 1px solid var(--border);">✧ correspondence</span>
+    <h1 class="display-heading" style="margin-top: 0.4rem;">Reach the alcove</h1>
+    <p style="max-width: 640px; color: var(--stone); font-size: 1.05rem; margin-top: 0.4rem;">We welcome letters, garden questions, and slow conversations. Please use the form or the details below.</p>
+  </div>
+
+  <!-- contact grid : form + side info -->
+  <div class="contact-grid">
+    <!-- main form -->
+    <div class="contact-form-wrapper">
+      <h2>✧ send a message</h2>
+      <p>Your words are like seeds — we tend them with care. We'll reply within a few sunrises.</p>
+      <form id="contactForm" action="#" method="post">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Elara Moss" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="general">General inquiry</option>
+            <option value="garden">Garden wisdom</option>
+            <option value="craft">Craft & making</option>
+            <option value="collaboration">Collaboration</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" placeholder="Share your thoughts, questions, or a favourite plant memory…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">🌱 send letter</button>
+        <p style="font-size: 0.7rem; opacity: 0.6; margin-top: 0.8rem;">This form is for demonstration. Your message is cherished.</p>
+      </form>
+    </div>
+
+    <!-- side info : correspondence & details -->
+    <aside class="contact-info-side">
+      <h3>📮 alcove post</h3>
+      <div class="info-block">
+        <h4>✉ postal address</h4>
+        <p>Teryssa Sunmorrow Alcove<br />Garden House, Willow Lane<br />Mossford, MF 7 2GH</p>
+      </div>
+      <hr class="hr-divider" />
+      <div class="info-block">
+        <h4>📧 digital letters</h4>
+        <p><a href="mailto:hello@teryssasunmorrow.com">hello@teryssasunmorrow.com</a></p>
+        <p style="font-size: 0.85rem; margin-top: 0.2rem; color: var(--stone);">We reply within 2–3 days.</p>
+      </div>
+      <hr class="hr-divider" />
+      <div class="info-block">
+        <h4>🕊 slow correspondence</h4>
+        <p>We are not always online, but we read every word. For urgent matters, please allow extra time.</p>
+      </div>
+      <hr class="hr-divider" />
+      <div class="info-block">
+        <h4>🌿 find us</h4>
+        <div class="social-mini">
+          <a href="#">Mastodon</a>
+          <a href="#">Pinterest</a>
+          <a href="#">Letterbox</a>
+        </div>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem;">We share seasonal notes and garden sketches.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- small extra : response times / additional note (optional) -->
+  <div style="background: white; border: 1px solid var(--border); border-radius: 30px 4px 30px 4px; padding: 1.2rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 1rem 0 2.5rem;">
+    <span style="font-family: 'Quicksand', sans-serif; font-size:0.9rem;"><span style="font-size:1.4rem;">🌱</span> response times: 1–3 days</span>
+    <span class="inline-tag" style="background: var(--moss); color: white;">we value depth over speed</span>
+    <span style="font-family: 'Quicksand', sans-serif; font-size:0.8rem; color: var(--stone);">✧ all letters are kept confidential</span>
+  </div>
+
+  <!-- footer premium (exactly as index) -->
+  <footer class="footer-premium">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text" style="color: var(--goldlight);">Teryssa <span style="color: var(--gold);">Sunmorrow</span></div>
+        <p style="max-width: 240px;">A quiet alcove for garden wisdom, craft, and the slow art of tending.</p>
+        <p style="font-size:0.8rem; opacity:0.5; margin-top:0.5rem;">© 2026 · alcove editions</p>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><a href="#">Field notes</a><a href="#">Almanac</a><a href="#">Craft</a><a href="#">Archive</a></div>
+      <div class="footer-col"><h4>Information</h4><a href="#">About</a><a href="#">Contact</a><a href="#">Authors</a><a href="#">Editorial</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Disclaimer</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>handcrafted with soil &amp; code</span>
+      <span>🌱 </span>
+    </div>
+  </footer>
+
+</div>
+<!-- end container -->
+</body>
+</html>

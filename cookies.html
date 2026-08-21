@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teryssa Sunmorrow Alcove — Cookies Policy</title>
+  <!-- Font & premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martel:wght@200;400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as main) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbf7f0;
+      color: #1f2a1e;
+      font-family: 'Martel', serif;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      height: auto;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* ----- color palette (matches alcove) ----- */
+    :root {
+      --sand: #ede4d5;
+      --moss: #3e5c3a;
+      --deepmoss: #253a22;
+      --gold: #b78c5a;
+      --goldlight: #dbbd94;
+      --cream: #f6efe6;
+      --charcoal: #1f2a1e;
+      --stone: #6d6e5f;
+      --border: #d6cdbc;
+      --shadow: rgba(40, 50, 30, 0.06);
+    }
+
+    /* ----- typography (mirror) ----- */
+    h1, h2, h3, h4, .logo, .nav-link, .card-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .display-heading {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 2.8rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--deepmoss);
+    }
+    .section-head {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.8rem;
+      color: var(--deepmoss);
+    }
+    .body-text {
+      font-family: 'Martel', serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: #2f3a2c;
+    }
+    .small-meta {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--stone);
+    }
+
+    /* ----- navigation (exactly as homepage) ----- */
+    .nav-explorer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0 0.8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--moss);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(10deg);
+      position: relative;
+    }
+    .logo-icon::after {
+      content: "☘";
+      position: absolute;
+      top: 4px;
+      left: 9px;
+      font-size: 26px;
+      color: var(--goldlight);
+      transform: rotate(-10deg);
+    }
+    .logo-text {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      color: var(--deepmoss);
+    }
+    .logo-text span {
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--deepmoss);
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--gold);
+      color: var(--moss);
+    }
+    .nav-links a.active {
+      border-bottom-color: var(--gold);
+    }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem 0.2rem 1rem;
+      border: 1px solid var(--border);
+    }
+    .nav-search input {
+      border: none;
+      background: transparent;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+      width: 120px;
+      outline: none;
+    }
+    .nav-search button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--stone);
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--deepmoss);
+    }
+
+    /* ----- cookies page specific layout ----- */
+    .privacy-wrapper {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 30px 30px 30px 4px;
+      padding: 2.5rem 3rem;
+      box-shadow: 6px 6px 0 var(--shadow);
+      margin: 2rem 0 3rem;
+    }
+    .privacy-wrapper h2 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      font-size: 2rem;
+      border-bottom: 2px solid var(--goldlight);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.8rem;
+      color: var(--deepmoss);
+    }
+    .privacy-wrapper h3 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: var(--moss);
+      margin: 1.8rem 0 0.6rem;
+    }
+    .privacy-wrapper p {
+      font-size: 1rem;
+      color: #2f3a2c;
+      margin-bottom: 0.8rem;
+    }
+    .privacy-wrapper ul {
+      margin: 0.5rem 0 1.2rem 1.8rem;
+      color: #2f3a2c;
+    }
+    .privacy-wrapper ul li {
+      margin-bottom: 0.3rem;
+    }
+    .privacy-highlight {
+      background: var(--cream);
+      padding: 1.2rem 1.8rem;
+      border-radius: 30px 4px 30px 4px;
+      border-left: 4px solid var(--gold);
+      margin: 1.2rem 0;
+    }
+    .privacy-highlight p {
+      margin: 0;
+      font-style: italic;
+    }
+    .privacy-footer-note {
+      margin-top: 2rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.85rem;
+      color: var(--stone);
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+    .cookie-table th {
+      text-align: left;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      color: var(--deepmoss);
+      border-bottom: 2px solid var(--goldlight);
+      padding: 0.6rem 0.4rem 0.4rem 0;
+    }
+    .cookie-table td {
+      padding: 0.6rem 0.4rem 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cookie-table tr:last-child td {
+      border-bottom: none;
+    }
+    .badge-gold {
+      background: var(--goldlight);
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--deepmoss);
+      display: inline-block;
+    }
+
+    /* footer (same as index) */
+    .footer-premium {
+      margin-top: 4rem;
+      background: var(--deepmoss);
+      color: #d6cdbc;
+      border-radius: 40px 40px 0 0;
+      padding: 3rem 2rem 1.8rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand .logo-text {
+      color: var(--goldlight);
+      font-size: 1.6rem;
+    }
+    .footer-brand p {
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+      opacity: 0.8;
+      font-family: 'Martel', serif;
+    }
+    .footer-col h4 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--goldlight);
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.9rem;
+      padding: 0.2rem 0;
+      opacity: 0.8;
+      font-family: 'Quicksand', sans-serif;
+      transition: 0.2s;
+    }
+    .footer-col a:hover {
+      opacity: 1;
+      color: white;
+      padding-left: 4px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      flex-wrap: wrap;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .display-heading { font-size: 2.2rem; }
+      .privacy-wrapper { padding: 1.8rem; }
+    }
+    @media (max-width: 600px) {
+      .privacy-wrapper { padding: 1.2rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cookie-table { font-size: 0.8rem; }
+    }
+    .inline-tag {
+      background: var(--goldlight);
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--deepmoss);
+    }
+    .mt-2 { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (identical) -->
+  <header class="nav-explorer">
+    <div class="logo-block">
+      <div class="logo-icon"></div>
+      <div class="logo-text">Teryssa <span>Sunmorrow Alcove</span></div>
+      <span style="font-family: 'Quicksand', sans-serif; font-size: 0.65rem; background: var(--goldlight); padding: 0.1rem 0.8rem; border-radius: 30px; letter-spacing: 0.05rem; color: var(--deepmoss);">alcove</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html" class="active">Cookies Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="categories.html">Categories</a>
+    </div>
+    <div class="nav-search">
+      <input placeholder="search wisdom…" aria-label="Search" />
+      <button aria-label="search">⌕</button>
+    </div>
+    <button class="mobile-menu" aria-label="menu">☰</button>
+  </header>
+
+  <!-- page heading -->
+  <div style="margin: 1rem 0 0.5rem;">
+    <span class="small-meta" style="display: inline-block; background: var(--cream); padding: 0.2rem 1.2rem; border-radius: 40px; border: 1px solid var(--border);">✧ crumb trail</span>
+    <h1 class="display-heading" style="margin-top: 0.4rem;">Cookies Policy</h1>
+    <p style="max-width: 640px; color: var(--stone); font-size: 1.05rem; margin-top: 0.4rem;">We use only the gentlest of crumbs — to remember your path, not to follow you.</p>
+  </div>
+
+  <!-- cookies content -->
+  <div class="privacy-wrapper">
+    <h2>✧ our cookie promise</h2>
+    <p>This alcove uses minimal cookies. We believe in transparency, so here is everything you need to know.</p>
+
+    <div class="privacy-highlight">
+      <p>“We never use tracking cookies, advertising cookies, or anything that leaves the garden. Your visit stays between you and the soil.”</p>
+    </div>
+
+    <h3>What are cookies?</h3>
+    <p>Cookies are tiny text files stored on your device when you visit a website. They help us remember your preferences and improve your experience.</p>
+
+    <h3>Cookies we use</h3>
+    <p>We use only strictly necessary and functional cookies. No third-party, analytics, or tracking cookies are placed unless you explicitly opt in (we don’t ask).</p>
+
+    <table class="cookie-table">
+      <thead>
+        <tr><th>Name</th><th>Purpose</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge-gold">alcove_session</span></td><td>Remembers your preferences (e.g., font size, dark mode if available).</td><td>session</td></tr>
+        <tr><td><span class="badge-gold">alcove_consent</span></td><td>Stores your cookie consent choice.</td><td>1 year</td></tr>
+        <tr><td><span class="badge-gold">search_history</span></td><td>Retains your recent search queries within the session (optional).</td><td>session</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Your control</h3>
+    <p>You can manage or delete cookies at any time via your browser settings. Disabling cookies may affect some functionality, but the Alcove will still welcome you.</p>
+
+    <h3>Third-party links</h3>
+    <p>Our content may include links to external sites. We do not control their cookies or privacy practices. Please review their policies separately.</p>
+
+    <h3>Updates</h3>
+    <p>We may update this policy occasionally. The latest version will always be available here, with the revision date.</p>
+
+    <div class="privacy-footer-note">
+      <span>🌿 Last reviewed: 19 August 2026</span>
+      <span>✧ questions? <a href="contact.html" style="border-bottom:1px dotted var(--gold);">write to us</a></span>
+    </div>
+  </div>
+
+  <!-- small extra: trust badge -->
+  <div style="background: white; border: 1px solid var(--border); border-radius: 30px 4px 30px 4px; padding: 1rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0 0 2.5rem;">
+    <span style="font-family: 'Quicksand', sans-serif; font-size:0.9rem;"><span style="font-size:1.4rem;">🍪</span> only the essentials</span>
+    <span class="inline-tag" style="background: var(--moss); color: white;">no tracking · no ads</span>
+    <span style="font-family: 'Quicksand', sans-serif; font-size:0.8rem; color: var(--stone);">✧ read our <a href="privacy.html" style="border-bottom:1px dotted var(--gold);">privacy policy</a></span>
+  </div>
+
+  <!-- footer premium (exactly as index) -->
+  <footer class="footer-premium">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text" style="color: var(--goldlight);">Teryssa <span style="color: var(--gold);">Sunmorrow</span></div>
+        <p style="max-width: 240px;">A quiet alcove for garden wisdom, craft, and the slow art of tending.</p>
+        <p style="font-size:0.8rem; opacity:0.5; margin-top:0.5rem;">© 2026 · alcove editions</p>
+      </div>
+      <div class="footer-col"><h4>Explore</h4><a href="#">Field notes</a><a href="#">Almanac</a><a href="#">Craft</a><a href="#">Archive</a></div>
+      <div class="footer-col"><h4>Information</h4><a href="#">About</a><a href="#">Contact</a><a href="#">Authors</a><a href="#">Editorial</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Disclaimer</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>handcrafted with soil &amp; code</span>
+      <span>🌱 </span>
+    </div>
+  </footer>
+
+</div>
+<!-- end container -->
+</body>
+</html>
